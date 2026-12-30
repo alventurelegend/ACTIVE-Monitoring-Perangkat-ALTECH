@@ -52,15 +52,14 @@ class AuthenticationTests(unittest.TestCase):
         login_page = request("/login").read().decode("utf-8")
         self.assertIn("/css/login.css", login_page)
         self.assertIn("/js/login.js", login_page)
-        self.assertIn("/assets/favicon.svg", login_page)
+        self.assertIn('href="/assets/altech.png"', login_page)
         self.assertEqual(request("/css/login.css").code, 200)
         self.assertEqual(request("/js/login.js").code, 200)
-        logo = request("/assets/altech-logo.png")
+        logo = request("/assets/altech.png")
         self.assertEqual(logo.headers["Content-Type"], "image/png")
         self.assertTrue(logo.read().startswith(b"\x89PNG"))
-        favicon = request("/assets/favicon.svg")
-        self.assertEqual(favicon.headers["Content-Type"], "image/svg+xml")
-        self.assertTrue(favicon.read().startswith(b"<svg"))
+        legacy_logo = request("/assets/altech-logo.png")
+        self.assertEqual(legacy_logo.headers["Content-Type"], "image/png")
         self.assertEqual(
             request("/api/login", {"username": "alga", "password": "wrong"}).code,
             401,
@@ -83,7 +82,7 @@ class AuthenticationTests(unittest.TestCase):
         dashboard = request("/").read().decode("utf-8")
         self.assertIn("/css/styles.css", dashboard)
         self.assertIn("/js/app.js", dashboard)
-        self.assertIn("/assets/favicon.svg", dashboard)
+        self.assertIn('href="/assets/altech.png"', dashboard)
         self.assertEqual(request("/css/styles.css").code, 200)
         self.assertEqual(request("/js/app.js").code, 200)
         self.assertEqual(request("/api/devices").code, 200)

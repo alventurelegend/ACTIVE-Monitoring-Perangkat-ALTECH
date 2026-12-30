@@ -397,10 +397,8 @@ class RequestHandler(BaseHTTPRequestHandler):
             self._serve_static("css/login.css", "text/css; charset=utf-8")
         elif path == "/js/login.js":
             self._serve_static("js/login.js", "text/javascript; charset=utf-8")
-        elif path == "/assets/altech-logo.png":
-            self._serve_static("assets/altech-logo.png", "image/png")
-        elif path == "/assets/favicon.svg":
-            self._serve_static("assets/favicon.svg", "image/svg+xml")
+        elif path in ("/assets/altech.png", "/assets/altech-logo.png"):
+            self._serve_static("assets/altech.png", "image/png")
         elif path == "/":
             if self._session_token() is not None:
                 self._serve_static("index.html", "text/html; charset=utf-8")

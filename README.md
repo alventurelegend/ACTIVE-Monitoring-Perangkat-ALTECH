@@ -39,7 +39,7 @@ Project menggunakan Python standard library; tidak perlu memasang dependency tam
 
 Kredensial default dapat diganti melalui environment variable `MONITOR_USERNAME` dan `MONITOR_PASSWORD`. Sesi login disimpan di cookie HttpOnly dan kedaluwarsa setelah 12 jam. Jangan mengekspos server ini ke internet atau jaringan publik.
 
-Logo ALTECH pada halaman login dan dashboard menggunakan aset lokal `frontend\assets\altech-logo.png`. Ikon tab situs menggunakan `frontend\assets\favicon.svg`.
+Logo ALTECH pada halaman login dan dashboard serta ikon tab situs menggunakan aset lokal `frontend\assets\altech.png`.
 
 ## Metrik
 
