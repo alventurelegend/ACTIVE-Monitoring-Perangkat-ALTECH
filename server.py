@@ -522,8 +522,8 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    server = ThreadingHTTPServer(("127.0.0.1", 8765), RequestHandler)
-    logging.info("Network monitor running at http://127.0.0.1:8765")
+    server = ThreadingHTTPServer(("127.0.0.1", 100), RequestHandler)
+    logging.info("Network monitor running at http://127.0.0.1:100")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

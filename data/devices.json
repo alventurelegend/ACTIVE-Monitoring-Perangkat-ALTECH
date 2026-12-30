@@ -18,10 +18,5 @@
     "id": "d0cf4894-7ec9-47cd-bee3-fe15cd8abb8c",
     "name": "Router Lab",
     "ip": "192.168.2.1"
-  },
-  {
-    "id": "8f13ffcf-a3e5-4bcc-b02a-9b88e79e09a6",
-    "name": "Utama to LAB",
-    "ip": "192.168.1.3"
   }
 ]
