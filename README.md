@@ -41,6 +41,18 @@ Kredensial default dapat diganti melalui environment variable `MONITOR_USERNAME`
 
 Logo ALTECH pada halaman login dan dashboard serta ikon tab situs menggunakan aset lokal `frontend\assets\altech.png`.
 
+## Menjalankan dengan PM2
+
+Gunakan [ecosystem.config.js](./ecosystem.config.js) agar PM2 hanya memantau `server.py` dan mengabaikan folder `data`. Folder tersebut berubah setiap kali perangkat ditambah atau dihapus; jika perubahan data memicu restart PM2, sesi login yang tersimpan di memori akan hilang.
+
+Setelah menyalin konfigurasi ini ke VPS, ganti proses lama lalu mulai ulang dengan konfigurasi baru:
+
+```sh
+pm2 delete monitori
+pm2 start ecosystem.config.js
+pm2 save
+```
+
 ## Metrik
 
 - Interval ping bisa diatur dari dashboard antara 1–60 detik dan tersimpan di `data\settings.json`.
