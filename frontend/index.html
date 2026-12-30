@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f9fd">
+    <title>Jaringan — Network Monitor</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="ALTECH Technology">
+          <img class="brand-logo" src="/assets/altech-logo.png" alt="ALTECH Technology — Software Solution For Business">
+        </a>
+        <div class="sidebar-section-label">MONITORING</div>
+        <a class="nav-item active" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Monitoring
+        </a>
+        <a class="nav-item" href="#devices">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8 20h8M12 16v4M7.5 9.5h.01M11.5 9.5h.01"/></svg>
+          Perangkat <span class="nav-count" id="nav-count">0</span>
+        </a>
+        <div class="sidebar-bottom">
+          <div class="connection-card">
+            <span class="connection-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a10 10 0 0 1 14 0M8 12a6 6 0 0 1 8 0m-5 4a2 2 0 0 1 2 0M12 19h.01"/></svg></span>
+            <div><strong>Jaringan lokal</strong><span><i class="live-dot"></i>Monitoring aktif</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <a class="mobile-top-brand" href="/" aria-label="ALTECH Technology">
+            <img class="brand-logo" src="/assets/altech-logo.png" alt="ALTECH Technology — Software Solution For Business">
+          </a>
+          <div class="topbar-context"><span class="live-status"><i class="live-dot"></i><span>Pemantauan aktif</span></span></div>
+          <div class="topbar-right">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              <span id="theme-toggle-label">Mode gelap</span>
+            </button>
+            <button class="fullscreen-toggle" id="fullscreen-toggle" type="button" aria-label="Aktifkan layar penuh" aria-pressed="false" title="Aktifkan layar penuh">
+              <svg class="fullscreen-icon fullscreen-icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+              <svg class="fullscreen-icon fullscreen-icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/></svg>
+              <span id="fullscreen-toggle-label">Layar penuh</span>
+            </button>
+            <span class="topbar-divider"></span>
+            <span class="avatar">HM</span>
+            <span class="profile-name">Home network</span>
+            <button class="logout-button" id="logout-button" type="button">Keluar</button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <h1>Monitoring perangkat</h1>
+          </div>
+          <div class="updated-label"><span class="pulse-ring"><i></i></span><span id="last-updated">Menghubungkan...</span></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Ringkasan jaringan">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">PERANGKAT ONLINE</span><span class="stat-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></div>
+            <div class="stat-value"><span id="online-count">0</span><span class="stat-unit">perangkat</span></div>
+            <div class="stat-note"><span class="note-dot green-dot"></span><span id="online-note">Semua perangkat terpantau</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">RATA-RATA LATENSI</span><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span></div>
+            <div class="stat-value"><span id="avg-latency">—</span><span class="stat-unit">ms</span></div>
+            <div class="stat-note"><span class="note-dot blue-dot"></span>Respons jaringan saat ini</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">TOTAL PERANGKAT</span><span class="stat-icon icon-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></span></div>
+            <div class="stat-value"><span id="total-count">0</span><span class="stat-unit">terdaftar</span></div>
+            <div class="stat-note"><span class="note-dot purple-dot"></span>Perangkat yang dimonitor</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">PACKET LOSS</span><span class="stat-icon icon-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m5 12v-5m5 5V9m6 9V4"/></svg></span></div>
+            <div class="stat-value"><span id="avg-loss">—</span><span class="stat-unit">%</span></div>
+            <div class="stat-note"><span class="note-dot orange-dot"></span>Rata-rata 20 ping terakhir</div>
+          </article>
+        </section>
+
+        <section class="devices-section" id="devices">
+          <div class="section-heading">
+            <div>
+              <div class="section-title-row"><h2>Perangkat jaringan</h2><span class="section-count" id="device-count">0</span></div>
+              <p class="section-description">Interval 1–60 detik · peringatan latensi di atas 100 ms.</p>
+            </div>
+            <div class="section-actions">
+              <form class="interval-form" id="interval-form">
+                <label for="ping-interval-seconds">Interval ping</label>
+                <div class="interval-form-controls">
+                  <input class="interval-input" id="ping-interval-seconds" type="number" min="1" max="60" step="1" value="1" required aria-describedby="interval-feedback">
+                  <span class="interval-unit">detik</span>
+                  <button class="secondary-button" id="apply-interval" type="submit">Terapkan</button>
+                </div>
+                <p class="interval-feedback" id="interval-feedback" aria-live="polite"></p>
+              </form>
+              <button class="primary-button" id="open-add" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Tambah perangkat
+              </button>
+            </div>
+          </div>
+          <div class="device-grid" id="device-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-illustration"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="13" width="42" height="29" rx="5"/><path d="M23 51h18m-9-9v9M21 25h.01M28 25h.01M35 25h.01M42 25h.01"/></svg><span>+</span></div>
+            <h3>Belum ada perangkat</h3>
+            <p>Tambahkan alamat IP perangkat seperti router, server, atau komputer untuk mulai memantau.</p>
+            <button class="primary-button" id="empty-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tambah perangkat pertama</button>
+          </div>
+        </section>
+        <section class="terminal-section" aria-labelledby="terminal-title">
+          <div class="section-heading terminal-section-heading">
+            <div>
+              <div class="section-title-row"><h2 id="terminal-title">Live ping terminal</h2><span class="terminal-live"><i class="live-dot"></i>LIVE</span></div>
+              <p class="section-description">Satu stream gabungan untuk seluruh perangkat yang dimonitor.</p>
+            </div>
+          </div>
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-caption">network-monitor <span>/</span> ping output</span>
+              <span class="terminal-status" id="terminal-status">Menghubungkan...</span>
+            </div>
+            <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
+              <div class="terminal-empty">Menunggu hasil ping...</div>
+            </div>
+            <div class="terminal-footer"><span><i class="live-dot"></i> PROSES MONITORING AKTIF</span><span id="terminal-count">0 baris</span></div>
+          </div>
+        </section>
+        <footer class="page-footer"><span><i class="live-dot"></i> Semua data diperbarui otomatis</span><span>Ping interval <strong id="footer-ping-interval">1 detik</strong><b class="footer-separator">·</b> Riwayat <strong>60 detik</strong></span></footer>
+      </main>
+    </div>
+
+    <div class="notification-stack" id="notification-stack" aria-label="Notifikasi perangkat" aria-live="polite"></div>
+    <dialog class="modal" id="add-dialog">
+      <form id="add-form">
+        <div class="modal-heading">
+          <div><span class="modal-kicker">PERANGKAT BARU</span><h2>Tambah perangkat</h2><p>Masukkan detail perangkat yang ingin dipantau.</p></div>
+          <button class="icon-button close-button" type="button" id="close-add" aria-label="Tutup">×</button>
+        </div>
+        <label class="field-label" for="device-name">Nama perangkat</label>
+        <input id="device-name" name="name" maxlength="50" placeholder="Contoh: Router utama" required autocomplete="off">
+        <label class="field-label" for="device-ip">Alamat IP</label>
+        <input id="device-ip" name="ip" placeholder="Contoh: 192.168.1.1" required autocomplete="off" spellcheck="false">
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="modal-actions"><button class="secondary-button" type="button" id="cancel-add">Batal</button><button class="primary-button" id="submit-add" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Mulai monitoring</button></div>
+      </form>
+    </dialog>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

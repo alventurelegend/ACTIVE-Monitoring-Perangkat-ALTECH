@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf7fe">
+    <title>Login — Jaringan Monitor</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/login.css">
+  </head>
+  <body>
+    <main class="login-layout">
+      <section class="login-visual" aria-label="Network monitor">
+        <a class="brand" href="/login" aria-label="ALTECH Technology">
+          <img class="brand-logo" src="/assets/altech-logo.png" alt="ALTECH Technology — Software Solution For Business">
+        </a>
+        <div class="visual-content">
+          <div class="visual-kicker"><i></i> HOME NETWORK MONITOR</div>
+          <h1>Jaringan rumah,<br>selalu <span>terpantau.</span></h1>
+          <p>Pantau konektivitas dan performa setiap perangkat dalam satu dashboard.</p>
+          <div class="network-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="network-node node-router"><svg viewBox="0 0 24 24"><path d="M4 10h16v9H4zM8 10V6m8 4V6M7 14h.01M11 14h.01m2 0h.01M16 14h.01"/></svg></div>
+            <div class="network-node node-laptop"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="12" rx="2"/><path d="M3 20h18l-2-4H5z"/></svg></div>
+            <div class="network-node node-phone"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg></div>
+            <div class="network-node node-server"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></div>
+            <span class="signal signal-one"></span><span class="signal signal-two"></span><span class="signal signal-three"></span>
+          </div>
+        </div>
+        <div class="visual-footer"><span><i></i> LOCAL NETWORK</span><span>Private by design</span></div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-card">
+          <div class="mobile-brand brand">
+            <img class="brand-logo" src="/assets/altech-logo.png" alt="ALTECH Technology — Software Solution For Business">
+          </div>
+          <span class="login-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
+          <div class="login-eyebrow">SELAMAT DATANG</div>
+          <h2>Masuk ke akunmu</h2>
+          <p class="login-subtitle">Login untuk membuka dashboard monitoring jaringan.</p>
+          <form id="login-form">
+            <label for="username">Username</label>
+            <div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><input id="username" name="username" type="text" placeholder="Masukkan username" autocomplete="username" required autofocus></div>
+            <label for="password">Password</label>
+            <div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required></div>
+            <p class="login-error" id="login-error" role="alert"></p>
+            <button class="login-button" id="login-button" type="submit">Masuk ke dashboard <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="secure-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>Sesi login terlindungi dan hanya berlaku di perangkat ini.</div>
+        </div>
+        <footer class="login-footer">© 2026 Jaringan Monitor <span>·</span> Monitoring lokal yang sederhana</footer>
+      </section>
+    </main>
+    <script src="/js/login.js"></script>
+  </body>
+</html>

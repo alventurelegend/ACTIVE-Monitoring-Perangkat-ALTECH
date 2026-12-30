@@ -1,0 +1,27 @@
+[
+  {
+    "id": "846f1a14-53a8-4268-9b59-56f860b1b302",
+    "name": "Router Utama",
+    "ip": "192.168.1.1"
+  },
+  {
+    "id": "5babac56-3158-49be-91e6-90dee8079624",
+    "name": "Router Kos",
+    "ip": "192.168.1.2"
+  },
+  {
+    "id": "8ea6ef5f-fdf7-4460-b903-935e9e86c433",
+    "name": "Server",
+    "ip": "192.168.2.10"
+  },
+  {
+    "id": "d0cf4894-7ec9-47cd-bee3-fe15cd8abb8c",
+    "name": "Router Lab",
+    "ip": "192.168.2.1"
+  },
+  {
+    "id": "8f13ffcf-a3e5-4bcc-b02a-9b88e79e09a6",
+    "name": "Utama to LAB",
+    "ip": "192.168.1.3"
+  }
+]
